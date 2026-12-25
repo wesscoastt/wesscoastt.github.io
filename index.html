@@ -102,6 +102,9 @@ ol{list-style:none}
 }
 @media (orientation:landscape) and (max-height:520px){.tag,.legal{display:none}.more p{font-size:15px;margin-bottom:10px}.play,.alt{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{transition:none}}
+.facts{color:var(--accent);font-weight:650}
+#now p:not(.facts){margin-bottom:6px}#now .facts{margin-top:0}
+.more p:not(.facts){margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -120,17 +123,19 @@ ol{list-style:none}
     data-c     background colour, then button colour
     data-trailer  the part of a YouTube link after watch?v=  (adds a Trailer button)
     data-play  other words for the Play button    data-full  link to a paid full version
+    data-cost  what it costs, if it is not simply a free full game    data-needs  anything a phone player should know first
+    data-wake  a game server that sleeps when nobody plays: it is woken as soon as the game is picked
     class="soon"  the game stays hidden until its GitHub Pages is switched on, then shows up by itself
   -->
   <div id="menu">
   <ol id="games">
-    <li data-art="kynds" data-x="66%" data-c="#2a2117 #eebf6b" data-trailer="aPn3QrVk6HM" data-play="Play the demo" data-full="https://wesscoastt.itch.io/kynds-medieval"><a class="pick" href="https://wesscoastt.itch.io/kynds-medieval-demo">Kynds: Medieval</a><p>Raise a family across the generations in a medieval kingdom. The free demo covers the first in-game week.</p></li>
-    <li data-art="gulf-heat" data-x="58%" data-c="#1b1d2b #ff7a4d"><a class="pick" href="/gulf-heat-play/">Gulf Heat</a><p>Open-world street racing in San Reyes, a made-up city on the Gulf Coast.</p></li>
+    <li data-art="kynds" data-x="66%" data-c="#2a2117 #eebf6b" data-trailer="aPn3QrVk6HM" data-play="Play free demo" data-cost="Free demo of the first in-game week. The full game is paid, on itch.io." data-full="https://wesscoastt.itch.io/kynds-medieval"><a class="pick" href="https://wesscoastt.itch.io/kynds-medieval-demo">Kynds: Medieval</a><p>Raise a family across the generations in a medieval kingdom.</p></li>
+    <li data-art="gulf-heat" data-needs="Needs a keyboard or controller." data-x="58%" data-c="#1b1d2b #ff7a4d"><a class="pick" href="/gulf-heat-play/">Gulf Heat</a><p>Open-world street racing in San Reyes, a made-up city on the Gulf Coast.</p></li>
     <li data-art="salt-velvet" data-x="78%" data-c="#1d1533 #f2c879"><a class="pick" href="/Salt-Velvet/">Salt and Velvet</a><p>A crime story in Port Halcyon, Texas. The year is 1959.</p></li>
-    <li data-art="everrealm" data-trailer="Kr-n7K1pIdc" data-x="40%" data-c="#262a1c #a8dc74"><a class="pick" href="https://everrealm.quest/">Everrealm</a><p>A cozy fantasy MMO on one big continent. Play online with others or on your own.</p></li>
+    <li data-art="everrealm" data-cost="Free to play. Paid extras change looks only." data-wake="https://everrealm-realm.onrender.com/" data-trailer="Kr-n7K1pIdc" data-x="40%" data-c="#262a1c #a8dc74"><a class="pick" href="https://everrealm.quest/">Everrealm</a><p>A cozy fantasy MMO on one big continent. Play online with others or on your own.</p></li>
     <li data-art="sugarbrook" data-x="42%" data-c="#1d3312 #ffd36b"><a class="pick" href="https://sugarbrook-valley.pages.dev/">Sugarbrook Valley</a><p>A cozy farm game with match-3 puzzles. Clear fruit levels to restore the farm.</p></li>
-    <li data-art="bean-ball" data-x="52%" data-c="#1b1f5e #ffd43b"><a class="pick" href="https://bean-ball-arena.onrender.com/">Bean Ball Arena</a><p>3v3 party ball. Play against bots or get friends in a private match.</p></li>
-    <li data-art="lud" data-trailer="wpyLWf5nEto" data-x="88%" data-c="#33261f #f0c995"><a class="pick" href="/lud-in-the-mist-play/">Lud-in-the-Mist</a><p>A five-hour story game from Hope Mirrlees's 1926 novel. No combat, and a friend can join.</p></li>
+    <li data-art="bean-ball" data-wake="https://bean-ball-arena.onrender.com/" data-x="52%" data-c="#1b1f5e #ffd43b"><a class="pick" href="https://bean-ball-arena.onrender.com/">Bean Ball Arena</a><p>3v3 party ball. Play against bots or get friends in a private match.</p></li>
+    <li data-art="lud" data-needs="Needs a keyboard or controller." data-trailer="wpyLWf5nEto" data-x="88%" data-c="#33261f #f0c995"><a class="pick" href="/lud-in-the-mist-play/">Lud-in-the-Mist</a><p>A five-hour story game from Hope Mirrlees's 1926 novel. No combat, and a friend can join.</p></li>
     <li data-art="agent-zero" data-x="74%" data-c="#0f1b2e #ff9d3a"><a class="pick" href="/Agent-Zero/">Agent Zero</a><p>Tactical looter-shooter with a PS2 look.</p></li>
     <li data-art="cypress-falls" data-x="50%" data-c="#1f2a35 #f4c04a"><a class="pick" href="/CypressFalls/">Cypress Falls Patrol</a><p>Work a police shift in small-town Garland County, Texas.</p></li>
     <li data-art="drum-race" data-x="50%" data-c="#1f0d3d #ffd21f"><a class="pick" href="/Drum-and-Race-/">Drum and Race</a><p>10 tracks, 10 songs, one road.</p></li>
@@ -155,13 +160,13 @@ ol{list-style:none}
   var host=location.hostname, home=/(^|\.)wesscoastt\.(win|github\.io)$/.test(host);
 
   all.forEach(function(li){
-    var a=li.querySelector('a'), p=li.querySelector('p'), g={li:li,trailer:li.dataset.trailer,play:li.dataset.play||'Play',full:li.dataset.full,a:a,title:a.textContent,text:p.textContent,art:li.dataset.art,x:li.dataset.x,c:li.dataset.c.split(' ')};
+    var a=li.querySelector('a'), p=li.querySelector('p'), g={li:li,trailer:li.dataset.trailer,play:li.dataset.play||'Play',full:li.dataset.full,wake:li.dataset.wake,facts:(li.dataset.cost||'Free full game.')+(li.dataset.needs?' '+li.dataset.needs:''),a:a,title:a.textContent,text:p.textContent,art:li.dataset.art,x:li.dataset.x,c:li.dataset.c.split(' ')};
     li.game=g; g.soon=li.className==='soon'; g.id=g.art;
     /* Anywhere but the real site (a preview, say), point at the current addresses. */
     if(!home && a.getAttribute('href').charAt(0)==='/') a.href='https://wesscoastt.github.io'+a.getAttribute('href');
     a.innerHTML='<img class="thumb" alt="" loading="lazy" src="img/'+g.art+'-t.webp"><span class="name"></span>';
     a.lastChild.textContent=g.title;
-    var m=doc.createElement('div'); m.className='more'; p.parentNode.replaceChild(m,p); m.appendChild(p); m.appendChild(button(g));
+    var m=doc.createElement('div'); m.className='more'; p.parentNode.replaceChild(m,p); m.appendChild(p); m.appendChild(facts(g)); m.appendChild(button(g));
     a.addEventListener('click',function(e){ if(items[cur]!==g){ e.preventDefault(); show(items.indexOf(g)); } else if(off(g)) e.preventDefault(); });
     a.addEventListener('focus',function(){ if(a.matches(':focus-visible')) show(items.indexOf(g)); });
     if(g.soon && home){
@@ -170,13 +175,14 @@ ol{list-style:none}
     }
   });
   function off(g){ return g.soon; }
+  function facts(g){ var f=doc.createElement('p'); f.className='facts'; f.textContent=g.facts; return f; }
   function button(g){
     var row=doc.createElement('div'), b=doc.createElement('a'), t; row.className='acts';
     b.className='play'; b.innerHTML=ICON; b.appendChild(doc.createTextNode(off(g)?'Not switched on yet':g.play));
     if(off(g)) b.setAttribute('aria-disabled','true'); else { b.href=g.a.href; b.setAttribute('aria-label',g.play+(g.play==='Play'?' ':': ')+g.title); }
     row.appendChild(b);
     if(g.trailer){ t=doc.createElement('button'); t.type='button'; t.className='alt'; t.textContent='Trailer'; t.setAttribute('aria-label','Watch the '+g.title+' trailer'); t.addEventListener('click',function(){ watch(g); }); row.appendChild(t); }
-    if(g.full){ t=doc.createElement('a'); t.className='alt'; t.href=g.full; t.textContent='Full game'; t.setAttribute('aria-label','Get the full game: '+g.title); row.appendChild(t); }
+    if(g.full){ t=doc.createElement('a'); t.className='alt'; t.href=g.full; t.textContent='Buy full game'; t.setAttribute('aria-label','Buy the full game on itch.io: '+g.title); row.appendChild(t); }
     return row;
   }
   var tv=doc.getElementById('tv'), screen=doc.getElementById('screen');
@@ -204,7 +210,8 @@ ol{list-style:none}
     g.li.classList.add('on'); g.a.setAttribute('aria-current','true');
     root.style.setProperty('--ground',g.c[0]); root.style.setProperty('--accent',g.c[1]);
     doc.querySelector('meta[name=theme-color]').content=g.c[0];
-    now.innerHTML='<h2></h2><p></p>'; now.firstChild.textContent=g.title; now.lastChild.textContent=g.text; now.appendChild(button(g));
+    now.innerHTML='<h2></h2><p></p>'; now.firstChild.textContent=g.title; now.lastChild.textContent=g.text; now.appendChild(facts(g)); now.appendChild(button(g));
+    if(g.wake && home){ try{ fetch(g.wake,{mode:'no-cors',cache:'no-store'}).catch(function(){}); }catch(e){} g.wake=null; }
     picture(g);
     try{ history.replaceState(null,'','#'+g.id); }catch(e){}
   }
