@@ -49,7 +49,8 @@ ol{list-style:none}
 #tv::backdrop{background:rgba(0,0,0,.86)}
 #screen{aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
 #screen iframe{display:block;width:100%;height:100%;border:0}
-#shut{display:block;margin:14px auto 0;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:#fff;color:#111;font:700 16px/1 "Mona Sans",system-ui,sans-serif;cursor:pointer}
+#tv .acts{justify-content:center;margin-top:14px}
+#shut{min-height:50px;padding:0 24px;border:0;border-radius:8px;background:#fff;color:#111;font:700 16px/1 "Mona Sans",system-ui,sans-serif;cursor:pointer}
 .name{display:block;transition:font-stretch .25s,font-size .25s}
 .small{font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
 .small a{text-decoration:underline;text-underline-offset:3px}
@@ -143,7 +144,7 @@ ol{list-style:none}
 <footer class="small">
   <p id="keys">Arrow keys and controllers work here too.</p>
 </footer>
-<dialog id="tv" aria-label="Trailer"><div id="screen"></div><button id="shut" type="button">Close trailer</button></dialog>
+<dialog id="tv" aria-label="Trailer"><div id="screen"></div><div class="acts"><a id="yt" class="alt" href="https://www.youtube.com/@Wesscoastt">Watch on YouTube</a><button id="shut" type="button">Close trailer</button></div></dialog>
 <script>
 (function(){
   var doc=document, list=doc.getElementById('games'), now=doc.getElementById('now'), scene=doc.getElementById('scene');
@@ -179,9 +180,9 @@ ol{list-style:none}
   var tv=doc.getElementById('tv'), screen=doc.getElementById('screen');
   function watch(g){
     if(!tv.showModal){ location.href='https://www.youtube.com/watch?v='+g.trailer; return; }
-    var f=doc.createElement('iframe'); f.title=g.title+' trailer'; f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
-    f.src='https://www.youtube-nocookie.com/embed/'+g.trailer+'?autoplay=1&playsinline=1&rel=0';
-    screen.textContent=''; screen.appendChild(f); tv.showModal();
+    var f=doc.createElement('iframe'); f.title=g.title+' trailer'; f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube.com/embed/'+g.trailer+'?autoplay=1&playsinline=1&rel=0';
+    screen.textContent=''; screen.appendChild(f); doc.getElementById('yt').href='https://www.youtube.com/watch?v='+g.trailer; tv.showModal();
   }
   function shut(){ screen.textContent=''; if(tv.open) tv.close(); }
   tv.addEventListener('close',shut);
