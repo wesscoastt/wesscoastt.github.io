@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wesscoastt games</title>
+<meta name="claude:search" content="A game launcher front page for Wesscoastt's free browser games. Pick a game from the list and its scene fills the screen, then press Play. Works like a console home menu with touch, mouse, keyboard or a controller.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Free 3D games by Wesscoastt. They run in your browser, no download.">
+<meta property="og:title" content="Wesscoastt games">
+<meta property="og:description" content="Free 3D games that run in your browser. No download.">
+<meta property="og:image" content="https://wesscoastt.win/img/share.jpg">
+<meta property="og:url" content="https://wesscoastt.win/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1d2b">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="img/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url(img/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@property --ground{syntax:"<color>";inherits:true;initial-value:#1b1d2b}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#ff7a4d}
+:root{color-scheme:dark;--ground:#1b1d2b;--accent:#ff7a4d;--pad:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground);transition:--ground .45s,--accent .45s;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:400 16px/1.45 "Mona Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ol{margin:0;padding:0}
+ol{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+/* The scene behind everything */
+#scene{overflow:hidden;background:var(--ground)}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+#scene img.on{opacity:1}
+#scene::after{content:"";position:absolute;inset:0}
+
+.brand{font-weight:800;font-stretch:125%;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.tag{font-size:15px;opacity:.85}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px 0 22px;border-radius:8px;background:var(--accent);color:#0b0b10;font-weight:750;font-size:17px}
+.play svg{width:14px;height:16px;flex:none}
+.play:active{transform:scale(.97)}
+.play[aria-disabled]{background:rgba(255,255,255,.2);color:#fff}
+.play[aria-disabled] svg{display:none}
+.name{display:block;transition:font-stretch .25s,font-size .25s}
+.small{font-size:14px;line-height:1.5;color:rgba(255,255,255,.78)}
+.small a{text-decoration:underline;text-underline-offset:3px}
+
+/* Phone, upright: scene on top, list of games under it */
+@media (orientation:portrait) and (max-width:900px){
+  body{--stage:60svh}
+  #scene{position:fixed;top:0;left:0;right:0;height:var(--stage)}
+  #scene::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--ground) 70%,transparent),transparent 22%,transparent 36%,color-mix(in srgb,var(--ground) 82%,transparent) 70%,var(--ground) 97%)}
+  header{position:fixed;z-index:3;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0;pointer-events:none}
+  .tag{display:none}
+  #now{position:fixed;z-index:2;top:0;left:0;right:0;height:var(--stage);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 18px;touch-action:pan-y}
+  #now h2{font-weight:850;font-stretch:112%;font-size:clamp(34px,11.2vw,60px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+  #now p{margin:10px 0 18px;max-width:36ch;font-size:17px}
+  #now .play{justify-content:center;font-size:18px;min-height:54px}
+  #menu{position:fixed;z-index:1;top:var(--stage);left:0;right:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--ground);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .legal{padding:18px var(--pad) 0}
+  #games a.pick{display:flex;align-items:center;gap:14px;padding:8px var(--pad);min-height:66px}
+  #games .thumb{width:80px;height:50px;border-radius:5px;object-fit:cover;flex:none}
+  #games .name{font-size:19px;font-weight:600;font-stretch:92%;line-height:1.15}
+  #games .on a.pick{background:rgba(255,255,255,.13)}
+  #games .on .name{font-weight:800;font-stretch:112%}
+  .more,footer{display:none}
+}
+
+/* Everything wider: scene fills the screen, menu down the left */
+@media (orientation:landscape),(min-width:901px){
+  body{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-columns:min(46vw,620px) 1fr;grid-template-rows:auto minmax(0,1fr) auto}
+  #scene{position:fixed;inset:0}
+  #scene::after{background:linear-gradient(to right,var(--ground) 0,color-mix(in srgb,var(--ground) 90%,transparent) 28%,color-mix(in srgb,var(--ground) 55%,transparent) 46%,transparent 68%)}
+  header,main,footer{position:relative;z-index:1;grid-column:1;padding-left:max(clamp(24px,4.4vw,72px),env(safe-area-inset-left))}
+  header{padding-top:clamp(14px,3.6vh,36px);padding-bottom:clamp(8px,2vh,20px)}
+  .brand{font-size:22px}
+  main{overflow:hidden}
+  #menu{height:100%;overflow-y:auto;scrollbar-width:none;padding:6px 0 48px;scroll-padding:12px 0 60px;-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent);mask:linear-gradient(#000 calc(100% - 56px),transparent)}
+  #menu::-webkit-scrollbar{display:none}
+  .legal{max-width:44ch;padding-top:16px}
+  #games a.pick:focus-visible{outline:0}
+  #now,.thumb{display:none!important}
+  #games li{margin-left:-6px;padding-left:6px}
+  #games a.pick{display:block;padding:clamp(3px,.62vh,7px) 0}
+  #games .name{font-size:clamp(18px,2.7vh,26px);font-weight:520;font-stretch:84%;line-height:1.2;color:rgba(255,255,255,.84)}
+  #games .on .name{font-size:clamp(34px,min(4.9vw,8.6vh),76px);font-weight:850;font-stretch:112%;line-height:.98;letter-spacing:-.025em;color:#fff;padding-top:.1em}
+  .more{display:none}
+  .on .more{display:block;padding:4px 0 clamp(14px,2.6vh,28px)}
+  .more p{max-width:42ch;font-size:17px;margin-bottom:16px}
+  footer{padding-top:10px;padding-bottom:clamp(12px,2.6vh,26px);max-width:56ch}
+}
+@media (orientation:landscape) and (max-height:520px){.tag,.legal{display:none}.more p{font-size:15px;margin-bottom:10px}.play{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{transition:none}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<header>
+  <h1 class="brand">Wesscoastt</h1>
+  <p class="tag">Free games that run in your browser</p>
+</header>
+<main>
+  <section id="now" aria-label="Selected game"></section>
+  <!--
+    To add a game, copy one <li>.
+    data-art   picture name in img/ (needs name.webp, name-m.webp, name-t.webp)
+    data-x     which part of the picture to keep on a phone, 0% left to 100% right
+    data-c     background colour, then button colour
+    class="soon"  the game stays hidden until its GitHub Pages is switched on, then shows up by itself
+  -->
+  <div id="menu">
+  <ol id="games">
+    <li data-art="gulf-heat" data-x="58%" data-c="#1b1d2b #ff7a4d"><a class="pick" href="/gulf-heat-play/">Gulf Heat</a><p>Open-world street racing in San Reyes, a made-up city on the Gulf Coast.</p></li>
+    <li data-art="salt-velvet" data-x="78%" data-c="#1d1533 #f2c879"><a class="pick" href="/Salt-Velvet/">Salt and Velvet</a><p>A crime story in Port Halcyon, Texas. The year is 1959.</p></li>
+    <li data-art="everrealm" data-x="40%" data-c="#262a1c #a8dc74"><a class="pick" href="https://everrealm.quest/">Everrealm</a><p>A fantasy RPG on one big continent. Play alone or online.</p></li>
+    <li data-art="bean-ball" data-x="52%" data-c="#1b1f5e #ffd43b"><a class="pick" href="https://bean-ball-arena.onrender.com/">Bean Ball Arena</a><p>3v3 party ball. Play against bots or get friends in a private match.</p></li>
+    <li data-art="lud" data-x="88%" data-c="#33261f #f0c995"><a class="pick" href="/lud-in-the-mist-play/">Lud-in-the-Mist</a><p>A five-hour story game from Hope Mirrlees's 1926 novel. No combat, and a friend can join.</p></li>
+    <li data-art="agent-zero" data-x="74%" data-c="#0f1b2e #ff9d3a"><a class="pick" href="/Agent-Zero/">Agent Zero</a><p>Tactical looter-shooter with a PS2 look.</p></li>
+    <li data-art="cypress-falls" data-x="50%" data-c="#1f2a35 #f4c04a"><a class="pick" href="/CypressFalls/">Cypress Falls Patrol</a><p>Work a police shift in small-town Garland County, Texas.</p></li>
+    <li data-art="drum-race" data-x="50%" data-c="#1f0d3d #ffd21f"><a class="pick" href="/Drum-and-Race-/">Drum and Race</a><p>10 tracks, 10 songs, one road.</p></li>
+    <li class="soon" data-art="forgeworld" data-x="60%" data-c="#17301a #9be27a"><a class="pick" href="/Forgeworld/">Forgeworld</a><p>Mine, build and set up factories in a block world.</p></li>
+    <li class="soon" data-art="verandah" data-x="51%" data-c="#173a24 #f0c659"><a class="pick" href="/Kingdom-of-Verandah/">Kingdom of Verandah</a><p>Recover the Four Relics and take down the Hollow King.</p></li>
+    <li class="soon" data-art="football-man" data-x="62%" data-c="#0d4a22 #ffffff"><a class="pick" href="/FootballMan/">Football Man</a><p>Take a blocky football player through his whole career.</p></li>
+    <li class="soon" data-art="soundcloud" data-x="50%" data-c="#171c22 #f0b27a"><a class="pick" href="/SoundCloudHustle/">SoundCloud Hustle</a><p>Start a rap career from your bedroom studio.</p></li>
+    <li class="soon" data-art="arctic" data-x="54%" data-c="#101c2c #a9ccff"><a class="pick" href="/Arctic-Delivery/">Arctic Delivery Co.</a><p>Take the van out and work through your delivery route.</p></li>
+    <li data-art="high-water" data-x="66%" data-c="#2b1b14 #ff9152"><a class="pick" href="/Spider-Man-High-Water/">Spider-Man: High Water</a><p>A fan game in six episodes, set in Houston, Texas.</p></li>
+    <li data-art="blade" data-x="50%" data-c="#141222 #ff7276"><a class="pick" href="https://bladedaywalker.wesscoastt.workers.dev/">Blade: Daywalker</a><p>A fan game about hunting vampires, solo or in co-op.</p></li>
+    <li class="soon" data-art="quahog" data-x="50%" data-c="#12406b #ffb340"><a class="pick" href="/quahogonline/">Quahog Online</a><p>A fan tribute to the browser MMO that shut down in 2013.</p></li>
+  </ol>
+  <p class="legal small">The fan games are free, unofficial, and not connected to the companies that own those characters.</p>
+  </div>
+</main>
+<footer class="small">
+  <p id="keys">Arrow keys and controllers work here too.</p>
+</footer>
+<script>
+(function(){
+  var doc=document, list=doc.getElementById('games'), now=doc.getElementById('now'), scene=doc.getElementById('scene');
+  var root=doc.documentElement, all=[].slice.call(list.children), items=[], cur=-1;
+  var ICON='<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 0v16l13-8z" fill="currentColor"/></svg>';
+  var host=location.hostname, home=/(^|\.)wesscoastt\.(win|github\.io)$/.test(host);
+
+  all.forEach(function(li){
+    var a=li.querySelector('a'), p=li.querySelector('p'), g={li:li,a:a,title:a.textContent,text:p.textContent,art:li.dataset.art,x:li.dataset.x,c:li.dataset.c.split(' ')};
+    li.game=g; g.soon=li.className==='soon'; g.id=g.art;
+    /* Anywhere but the real site (a preview, say), point at the current addresses. */
+    if(!home && a.getAttribute('href').charAt(0)==='/') a.href='https://wesscoastt.github.io'+a.getAttribute('href');
+    a.innerHTML='<img class="thumb" alt="" loading="lazy" src="img/'+g.art+'-t.webp"><span class="name"></span>';
+    a.lastChild.textContent=g.title;
+    var m=doc.createElement('div'); m.className='more'; p.parentNode.replaceChild(m,p); m.appendChild(p); m.appendChild(button(g));
+    a.addEventListener('click',function(e){ if(items[cur]!==g){ e.preventDefault(); show(items.indexOf(g)); } else if(off(g)) e.preventDefault(); });
+    a.addEventListener('focus',function(){ if(a.matches(':focus-visible')) show(items.indexOf(g)); });
+    if(g.soon && home){
+      li.hidden=true;
+      fetch(a.href,{method:'HEAD'}).then(function(r){ if(r.ok){ g.soon=false; li.hidden=false; refresh(); } }).catch(function(){});
+    }
+  });
+  function off(g){ return g.soon; }
+  function button(g){
+    var b=doc.createElement('a'); b.className='play'; b.innerHTML=ICON;
+    b.appendChild(doc.createTextNode(off(g)?'Not switched on yet':'Play'));
+    if(off(g)) b.setAttribute('aria-disabled','true'); else { b.href=g.a.href; b.setAttribute('aria-label','Play '+g.title); }
+    return b;
+  }
+  function refresh(){
+    var g=items[cur];
+    items=all.filter(function(li){return !li.hidden;}).map(function(li){return li.game;});
+    items.forEach(function(x){ var m=x.li.querySelector('.more'); m.replaceChild(button(x),m.lastChild); });
+    if(g) cur=items.indexOf(g);
+  }
+  function show(i){
+    if(!items.length) return;
+    i=(i+items.length)%items.length; if(i===cur) return;
+    if(items[cur]){ items[cur].li.classList.remove('on'); items[cur].a.removeAttribute('aria-current'); }
+    cur=i; var g=items[i];
+    g.li.classList.add('on'); g.a.setAttribute('aria-current','true');
+    root.style.setProperty('--ground',g.c[0]); root.style.setProperty('--accent',g.c[1]);
+    doc.querySelector('meta[name=theme-color]').content=g.c[0];
+    now.innerHTML='<h2></h2><p></p>'; now.firstChild.textContent=g.title; now.lastChild.textContent=g.text; now.appendChild(button(g));
+    picture(g);
+    try{ history.replaceState(null,'','#'+g.id); }catch(e){}
+  }
+  function picture(g){
+    var img=new Image(); img.alt=''; img.style.objectPosition=g.x+' 50%';
+    img.srcset='img/'+g.art+'-m.webp 900w, img/'+g.art+'.webp 1600w'; img.sizes='(orientation:portrait) 100svh, 100vw';
+    img.src='img/'+g.art+'.webp';
+    img.onload=function(){
+      if(items[cur]!==g) return;
+      scene.appendChild(img); img.getBoundingClientRect(); img.classList.add('on');
+      setTimeout(function(){ while(scene.firstChild && scene.firstChild!==img && scene.lastChild===img) scene.removeChild(scene.firstChild); },600);
+    };
+  }
+  function step(d){ show(cur+d); var a=items[cur].a; a.focus({preventScroll:true}); items[cur].li.scrollIntoView({block:'nearest'}); }
+  function play(){ if(!off(items[cur])) location.href=items[cur].a.href; }
+
+  refresh();
+  var start=0; items.forEach(function(g,i){ if('#'+g.id===location.hash) start=i; }); show(start); if(start) items[start].li.scrollIntoView({block:'nearest'});
+
+  doc.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){ e.preventDefault(); step(1); }
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){ e.preventDefault(); step(-1); }
+    if(e.key==='Enter' && doc.activeElement===doc.body) play();
+  });
+
+  /* Swipe the picture on a phone */
+  var sx=0, sy=0;
+  now.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  now.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) show(cur+(dx<0?1:-1));
+  },{passive:true});
+
+  /* Controller: d-pad or left stick to move, A to play */
+  var pads=false, held=0, wasA=true;
+  function poll(){
+    var ps=navigator.getGamepads?navigator.getGamepads():[], p=null, i;
+    for(i=0;i<ps.length;i++) if(ps[i]&&ps[i].connected){ p=ps[i]; break; }
+    if(!p){ pads=false; return; }
+    var b=function(n){ return p.buttons[n]&&p.buttons[n].pressed; }, y=p.axes[1]||0, x=p.axes[0]||0;
+    var d=(b(13)||b(15)||y>.6||x>.6)?1:(b(12)||b(14)||y<-.6||x<-.6)?-1:0, t=Date.now();
+    if(!d) held=0; else if(!held){ step(d); held=t+420; } else if(t>held){ step(d); held=t+150; }
+    if(b(0)&&!wasA) play(); wasA=b(0);
+    requestAnimationFrame(poll);
+  }
+  addEventListener('gamepadconnected',function(){
+    doc.getElementById('keys').textContent='Controller ready. D-pad to pick, A to play.';
+    if(!pads){ pads=true; wasA=true; poll(); }
+  });
+  /* Coming back from a game with the Back button */
+  addEventListener('pageshow',function(e){ if(e.persisted){ wasA=true; if(!pads){ pads=true; poll(); } } });
+
+  /* Fetch the next pictures early so switching is instant */
+  addEventListener('load',function(){ setTimeout(function(){ [1,2,items.length-1].forEach(function(n){ var g=items[n]; if(g){ var i=new Image(); i.sizes='(orientation:portrait) 100svh, 100vw'; i.srcset='img/'+g.art+'-m.webp 900w, img/'+g.art+'.webp 1600w'; } }); },800); });
+})();
+</script>
+</body>
+</html>
