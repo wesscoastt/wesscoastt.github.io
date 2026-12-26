@@ -14,7 +14,7 @@
     'cypress-falls': { keys: ['cfp_'], not: ['cfp_settings'] }, 'drum-race': { keys: ['dnr2_', 'dar5_'], not: ['dnr2_settings'] },
     'forgeworld': { keys: ['fw_', 'forgecraft_', 'forgeworld_'], not: ['fw_gfx', 'fw_gfxauto', 'fw_pad', 'fw_live', 'fw_ui', 'fw_seenVer', 'fw_autojump'], join: '?join=' },
     'soundcloud': { keys: ['soundcloudHustle'] }, 'high-water': { keys: ['smhw_save'], room: /^highwater-([a-z0-9]{6})$/i, join: '#join=' },
-    'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'] }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
+    'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'], join: '?visit=' }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
   };
 
   /* ---- talking to the account server ---- */
@@ -45,7 +45,10 @@
   function previous(id, ver) { return api('GET', '/api/hub/save/' + id + '/previous').then(function (r) { return api('PUT', '/api/hub/save/' + id, { data: r.data, ver: ver, from: r.from || device() }).then(function () { return down(id); }); }); }
   /** Both sides changed, or this device is new: if the two copies are really the same, just note it. */
   function same(id) { return api('GET', '/api/hub/save/' + id).then(function (r) { return swell(r.data).then(function (t) { var mine = pack(id); if (t !== mine) return false; setMeta(id, { ver: r.ver, synced: hash(mine), who: (session() || {}).user, up: r.at }); return true; }); }); }
-  function down(id) { return api('GET', '/api/hub/save/' + id).then(function (r) { return swell(r.data).then(function (t) { unpack(id, t); setMeta(id, { ver: r.ver, synced: hash(pack(id)), who: (session() || {}).user, up: r.at, at: r.at }); fire('saved', id); return true; }); }); }
+  function down(id) { return api('GET', '/api/hub/save/' + id).then(function (r) { return swell(r.data).then(function (t) { fire('down', id); unpack(id, t); setMeta(id, { ver: r.ver, synced: hash(pack(id)), who: (session() || {}).user, up: r.at, at: r.at }); fire('saved', id); return true; }); }); }
+
+  /** Look at the account's copy without using it. */
+  function peek(id) { return api('GET', '/api/hub/save/' + id).then(function (r) { return swell(r.data).then(function (t) { return { ver: r.ver, at: r.at, from: r.from, data: JSON.parse(t) }; }); }); }
 
   /* ---- what you are playing ---- */
   var play = null; function beat() { if (play && session()) api('POST', '/api/hub/play', { game: play.game, join: play.room || '' }).catch(function () {}); }
@@ -57,11 +60,12 @@
   function push(id, opt) { if (!session()) { mark(id, pack(id)); return Promise.resolve(false); } var t = pack(id), h = mark(id, t), m = meta(id); if (!t || h === m.synced || (m.who && m.who !== session().user) || m.clash) return Promise.resolve(false); return up(id, null, opt).catch(function (e) { if (e.status === 409) { setMeta(id, { clash: 1 }); fire('clash', id); } return false; }); }
   addEventListener('visibilitychange', function () { if (document.hidden && play) push(play.game, { keepalive: true }); else if (play) beat(); });
 
-  window.WC = { API: API, GAMES: GAMES, api: api, session: session, setSession: function (s) { store('wc.session', s); }, on: on, pack: pack, unpack: unpack, meta: meta, setMeta: setMeta, compare: compare, up: up, down: down, same: same, previous: previous, push: push, keep: keep, playing: playing, room: room, store: store, device: device };
+  window.WC = { API: API, GAMES: GAMES, api: api, session: session, setSession: function (s) { store('wc.session', s); }, on: on, pack: pack, unpack: unpack, meta: meta, setMeta: setMeta, compare: compare, up: up, down: down, same: same, peek: peek, previous: previous, push: push, keep: keep, playing: playing, room: room, store: store, device: device };
 
   /* ---- inside a game on another address ---- */
   if (own) {
-    var m = /[#&]wc=([a-f0-9]{20,})/.exec(location.hash), start = function () { if (!session()) return; playing(own); keep(own); if (m) api('GET', '/api/hub/save/' + own).then(function (r) { var c = compare(own, r); if (c === 'down') return down(own).then(function () { location.reload(); }); if (c === 'clash') setMeta(own, { clash: 1 }); else if (c === 'up') return push(own); }, function () { setMeta(own, { ver: 0, who: session().user }); return push(own); }); };
+    var m = /[#&]wc=([a-f0-9]{20,})/.exec(location.hash), done, start = function () { if (!session()) return done(); playing(own); keep(own); if (m) api('GET', '/api/hub/save/' + own).then(function (r) { var c = compare(own, r); if (c === 'down') return down(own).then(function () { location.reload(); return 'reload'; }); if (c === 'clash') setMeta(own, { clash: 1 }); else if (c === 'up') return push(own); }, function () { setMeta(own, { ver: 0, who: session().user }); return push(own); }).then(function (r) { if (r !== 'reload') done(); }, done); else done(); };
+    window.WC.ready = new Promise(function (r) { done = r; });   // settled once the account's copy has been compared with this device's
     if (m) { try { history.replaceState(null, '', location.pathname + location.search + location.hash.replace(/[#&]wc=[a-f0-9]+/, '')); } catch (e) { /* leave it */ } api('POST', '/api/hub/redeem', { ticket: m[1] }).then(function (r) { store('wc.session', { token: r.token, user: r.tag || 'player', tag: r.tag }); start(); }).catch(function () { start(); }); } else start();
   }
 })();
