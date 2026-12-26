@@ -31,7 +31,8 @@ h2,h3{font-weight:680;font-stretch:112%;line-height:1.04;letter-spacing:-.01em;t
 .brand{font-weight:650;font-stretch:115%;font-size:21px;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 9px rgba(74,150,255,.5))}
 #clock{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;color:var(--text)}
 #chip{display:flex;align-items:center;gap:12px;min-height:48px;padding:5px 15px 5px 5px;border-radius:7px;background:linear-gradient(#1a2434,#0c121c);box-shadow:inset 0 1px 0 rgba(200,225,255,.2);font-weight:640}
-.face{width:38px;height:38px;border-radius:5px;display:grid;place-items:center;font-weight:750;font-size:19px;background:linear-gradient(150deg,hsl(214 70% var(--l,58%)),hsl(220 75% calc(var(--l,58%) - 27%)));color:#fff;flex:none}.face svg{width:21px;height:21px}
+.face{width:38px;height:38px;border-radius:5px;display:grid;place-items:center;font-weight:750;font-size:19px;background:linear-gradient(150deg,hsl(214 70% var(--l,58%)),hsl(220 75% calc(var(--l,58%) - 27%)));color:#fff;flex:none}.face svg{width:21px;height:21px}.face img{width:100%;height:100%;border-radius:inherit;display:block;box-shadow:0 0 0 1px rgba(200,225,255,.35)}.mypic{position:relative;flex:none;border-radius:8px;overflow:hidden}.mypic>span:last-child{position:absolute;inset:auto 0 0;background:rgba(1,3,8,.82);font-size:14px;font-weight:640;text-align:center;padding:2px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;max-height:min(57vh,482px);overflow-y:auto;padding:5px;margin:14px -5px 0;scrollbar-width:thin;scrollbar-color:#2c3c54 transparent}.pics button{border-radius:8px;aspect-ratio:1}.pics img{width:100%;height:100%;border-radius:8px;display:block}.pics button:hover,.pics button:focus-visible{outline:0;box-shadow:0 0 0 3px #eef5ff,0 0 24px rgba(74,150,255,.9)}.pics [aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 9px 1px var(--blue);flex:none}.dot.off{background:#4c586a;box-shadow:none}.dot.away{background:none;box-shadow:inset 0 0 0 3px var(--dim)}
 
 /* the blades: black gloss, one thin light down the edge */
@@ -100,7 +101,7 @@ kbd{font:700 15px/1 Saira,sans-serif;min-width:27px;height:27px;padding:0 8px;bo
 @keyframes fade{from{opacity:0}}@keyframes slide{from{transform:translateX(-60px);opacity:0}}
 dialog{border:0;padding:0;background:none;color:var(--text);max-width:none;max-height:none;margin:auto}dialog::backdrop{background:rgba(1,3,8,.8)}
 #tv{width:min(94vw,1100px,calc(82vh*16/9))}#screen{aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden}#screen iframe{display:block;width:100%;height:100%;border:0}#tv .acts{justify-content:center}
-#ask>div{background:linear-gradient(#18222f,#080c14);border-radius:12px;box-shadow:inset 0 1px 0 rgba(200,225,255,.25),0 0 0 1px rgba(74,150,255,.45),0 0 70px rgba(74,150,255,.3);padding:26px;width:min(490px,calc(100vw - 28px))}#ask h3{font-size:26px;margin-bottom:9px}#ask p{color:#c3cede}#ask .acts{margin-top:20px}#ask .b{flex:1 1 auto}
+#ask>div{background:linear-gradient(#18222f,#080c14);border-radius:12px;box-shadow:inset 0 1px 0 rgba(200,225,255,.25),0 0 0 1px rgba(74,150,255,.45),0 0 70px rgba(74,150,255,.3);padding:26px;width:min(490px,calc(100vw - 28px))}#ask h3{font-size:26px;margin-bottom:9px}#ask p{color:#c3cede}#ask .acts{margin-top:20px}#ask .b{flex:1 1 auto}#ask>div:has(.pics){width:min(640px,calc(100vw - 24px))}
 #boot{position:fixed;inset:0;z-index:60;background:#010204;cursor:pointer;transition:opacity .45s}#boot.off{opacity:0;pointer-events:none}#boot canvas{position:absolute;inset:0;width:100%;height:100%}
 
 /* upright phone */
@@ -165,8 +166,8 @@ dialog{border:0;padding:0;background:none;color:var(--text);max-width:none;max-h
     <li data-art="blade" data-coop="Two-player co-op" data-trailer="AyeTINAD5a0" data-x="42%" data-c="#141222 #ff7276"><a class="pick" href="https://bladedaywalker.wesscoastt.workers.dev/">Blade: Daywalker</a><p>A fan game about hunting vampires, solo or in co-op.</p></li>
   </ol>
 </div>
-<script src="void.js?v=e282709a"></script>
-<script src="hub.js?v=e282709a"></script>
-<script src="dash.js?v=e282709a"></script>
+<script src="void.js?v=4c47acbf"></script>
+<script src="hub.js?v=4c47acbf"></script>
+<script src="dash.js?v=4c47acbf"></script>
 </body>
 </html>
