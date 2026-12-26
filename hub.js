@@ -13,14 +13,9 @@
     'lud': { keys: ['lud.save.'], room: /^lud-in-the-mist-([a-z0-9]{6})$/i, join: '?join=' }, 'agent-zero': { keys: ['az_', 'agzero_'], not: ['az_perf2', 'az_cammode'] },
     'cypress-falls': { keys: ['cfp_'], not: ['cfp_settings'] }, 'drum-race': { keys: ['dnr2_', 'dar5_'], not: ['dnr2_settings'] },
     'forgeworld': { keys: ['fw_', 'forgecraft_', 'forgeworld_'], not: ['fw_gfx', 'fw_gfxauto', 'fw_pad', 'fw_live', 'fw_ui', 'fw_seenVer', 'fw_autojump'], join: '?join=' },
-<<<<<<< HEAD
-    'soundcloud': { keys: ['soundcloudHustle'] }, 'high-water': { keys: ['smhw_save'], room: /^highwater-([a-z0-9]{6})$/i, join: '#join=' },
-    'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'], join: '?visit=' }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
-=======
     'soundcloud': { keys: ['soundcloudHustle'] },
     'kynds': { keys: ['kynds-medieval:save'] }, 'frontier': { keys: ['kynds-frontier:save'] }, 'high-water': { keys: ['smhw_save'], room: /^highwater-([a-z0-9]{6})$/i, join: '#join=' },
-    'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'] }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
->>>>>>> efc302f (Members' games: Kynds Medieval in full, and three Kynds early builds, for signed-in players)
+    'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'], join: '?visit=' }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
   };
 
   /* ---- talking to the account server ---- */
