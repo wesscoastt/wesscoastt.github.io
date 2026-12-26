@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script src="/members.js"></script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kynds" />
+    <meta name="theme-color" content="#1b1712" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Kynds: Medieval</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-CCWqhtMM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-Ct5FWWRu.js">
+    <link rel="modulepreload" crossorigin href="./assets/Profiler-C1P9jddS.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-cLc4-M41.css">
+  </head>
+  <body data-input="kbm" class="loading">
+    <div id="loading" aria-live="polite"><div><h1>Kynds<span>Medieval</span></h1><p>The village stirs…</p><i></i></div></div>
+    <canvas id="game" tabindex="0" aria-label="Game view"></canvas>
+    <div id="ui">
+      <div id="bubbles"></div>
+
+      <div id="clock" class="panel">
+        <div class="when"><span class="day"></span><span class="time"></span><span class="wx"></span><span class="news"></span></div>
+        <div class="funds" title="Household coin"></div>
+        <div id="speeds" role="group" aria-label="Game speed"></div>
+      </div>
+
+      <div id="toolbar" class="panel"></div>
+      <div id="household" class="panel" aria-label="Household"></div>
+      <div id="animals" class="panel empty" aria-label="Household animals"></div>
+      <div id="guests" class="panel empty" aria-label="Guests"></div>
+      <div id="journal" class="panel" role="dialog" aria-label="Kynd Journal">
+        <div class="head"><div class="who"></div><button class="close" aria-label="Close journal">✕</button></div>
+        <div class="tabs" role="tablist"></div>
+        <div class="body"></div>
+      </div>
+      <div id="notices" aria-live="polite"></div>
+      <div id="tips" class="panel" role="status" aria-live="polite"></div>
+
+      <div id="hints">
+        <span class="kbm"><kbd>Click</kbd> interact</span>
+        <span class="kbm"><kbd>Drag</kbd>/<kbd>WASD</kbd> pan</span>
+        <span class="kbm"><kbd>Right-drag</kbd>/<kbd>Q E</kbd> rotate</span>
+        <span class="kbm"><kbd>Wheel</kbd> zoom</span>
+        <span class="kbm"><kbd>Tab</kbd> switch Kynd</span>
+        <span class="kbm"><kbd>Space</kbd> pause</span>
+        <span class="kbm"><kbd>J</kbd> journal</span>
+        <span class="pad"><kbd>A</kbd> interact</span>
+        <span class="pad"><kbd>B</kbd> back / cancel</span>
+        <span class="pad"><kbd>LB</kbd><kbd>RB</kbd> switch Kynd</span>
+        <span class="pad"><kbd>RS</kbd> camera</span>
+        <span class="pad"><kbd>LT</kbd><kbd>RT</kbd> zoom</span>
+        <span class="pad"><kbd>X</kbd> queue</span>
+        <span class="pad"><kbd>☰</kbd> pause</span>
+        <span class="pad"><kbd>View</kbd> journal</span>
+        <span class="kbm"><kbd>H</kbd> all controls</span>
+        <span class="touch"><kbd>Tap</kbd> interact</span>
+        <span class="touch"><kbd>Drag</kbd> pan</span>
+        <span class="touch"><kbd>Pinch</kbd> zoom</span>
+        <span class="touch"><kbd>Twist</kbd> turn</span>
+      </div>
+
+      <div id="bottom">
+        <div id="simcard" class="panel">
+          <img alt="" />
+          <div>
+            <div class="nm"></div>
+            <div class="moodline"><span class="dot"></span><span class="ml"></span></div>
+            <div class="cause"></div>
+            <div class="wishrow" aria-label="Wishes"></div>
+          </div>
+        </div>
+        <div id="queue" class="panel" aria-label="Action queue"></div>
+        <div id="spacer"></div>
+        <div id="needs" class="panel" aria-label="Needs"></div>
+        <div id="petplay" class="panel" aria-label="Playing as your animal"></div>
+      </div>
+
+      <div id="pie"></div>
+      <div id="buy" class="panel" aria-label="Buy mode catalog"></div>
+      <div id="buypop" class="panel" role="dialog"></div>
+      <div id="travel" role="dialog" aria-label="Travel"></div>
+      <div id="choice" role="dialog" aria-label="A decision at work"></div>
+      <div id="moment" role="dialog" aria-label="A family moment"></div>
+      <div id="kingdom" role="dialog" aria-label="The Kingdom"></div>
+      <div id="kmap3d" role="dialog" aria-label="Map of Verandah"></div>
+      <div id="savemenu" role="dialog" aria-label="Save and load"></div>
+      <div id="wiki" role="dialog" aria-label="The Hearthwick Almanac"></div>
+      <div id="mainmenu" role="dialog" aria-label="Main menu"></div>
+      <div id="creator" role="dialog" aria-label="Kynd Creator"></div>
+
+      <div id="help" role="dialog" aria-label="Controls">
+        <div class="panel">
+          <button class="close" aria-label="Close">✕</button>
+          <h2>Kynds: Medieval</h2>
+          <p>You guide a household at Bramblegate Cottage in the village of Hearthwick. Click on objects, the ground, or people to give orders; orders line up in the action queue. When a Kynd has nothing to do, Kynd Autonomy takes over and they look after themselves.</p>
+          <div class="controlsslot"></div>
+          <h3>Reading your Kynds</h3>
+          <p>The ring under your Active Kynd is coloured by how they feel; click their card or press J to see why. Neighbours drop by now and then: greet them, befriend them, or ask them to leave.</p>
+          <h3>Family</h3>
+          <p>Court a sweetheart, propose and exchange vows; a newlywed moves in. Couples can WooHoo or Try for a Baby (click your partner ▸ Romantic): off to bed together, under the covers. Babies need feeding, changing, rocking and cuddles (click the baby or the cradle). Children go to the parish school and grow into the traits their upbringing gives them. Everyone ages (set the lifespan in the Save menu); when someone passes on, the family grieves, and a grave and a portrait keep their memory. Same-sex couples and anyone who wants to can take in a foundling at the notice board.</p>
+          <h3>Making a living</h3>
+          <p>Take work at the notice board in Hearthwick Market, or make your own way: grow crops in the garden, fish, brew herbal remedies, and make stools, tools or cloth. Sell to the carter for ready coin, or take a stall in the market, set your prices and mind it (or hire a hand) while townsfolk come to buy. Skills grow with practice and unlock more.</p>
+          <h3>Dreams, seasons and festivals</h3>
+          <p>Each grown Kynd has a life goal with milestones (Journal ▸ Goal &amp; Traits; click a Kynd ▸ Life Goal to change it). A year is four week-long seasons with rain, storms, fog and snow; nothing grows outdoors in winter. Kynds catch the odd cold or fever (more in winter, or after a soaking): sleep, a remedy from the apothecary on Mercers' Row and family looking after them see them right. Every season has a festival in the market square: dancing, a feast and games.</p>
+          <p> Bubbles pop up when they start something, when a need runs low, or when something goes wrong. Dashed icons in the queue were chosen by Kynd Autonomy; your own orders always take priority.</p>
+        </div>
+      </div>
+
+      <div id="rotate" aria-live="polite"><i class="ph"></i><b>Turn your phone sideways</b><span>Kynds: Medieval is played in landscape: there's more of the village to see.</span></div>
+      <div id="tooltip"></div>
+      <div id="cursor"></div>
+      <div id="padhints" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>
