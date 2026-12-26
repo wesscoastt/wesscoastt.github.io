@@ -6,7 +6,7 @@
   var J = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, len = function (x) { return x ? Array.isArray(x) ? x.length : Object.keys(x).length : 0; }, keys = function (p) { var o = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(p) === 0) o.push(k); } return o; };
   // [id, name, what it takes, weight, test(save), 1 if its name and text stay hidden until it is done]
   var G = {
-    'soundcloud': { read: function () { var s = J('soundcloudHustleV5'); return s && Array.isArray(s.songs) ? Object.assign({ venues: {}, beaten: {}, flags: {}, tapes: [], gear: {} }, s) : null; }, list: [
+    'soundcloud': { read: function () { var s = J('soundcloudHustleV5'); return s && Array.isArray(s.songs) ? Object.assign({ venues: {}, beaten: {}, flags: {}, tapes: [], gear: {}, tour: {}, award: {}, legacy: {} }, s) : null; }, list: [
       ['first', 'Track one', 'Release your first song.', 10, function (s) { return s.songs.length > 0; }],
       ['voice', 'That is really you', 'Record a song in your own voice.', 30, function (s) { return s.songs.some(function (t) { return t.voice; }); }],
       ['ten', 'Catalogue', 'Release ten songs.', 30, function (s) { return s.songs.length >= 10; }],
@@ -28,7 +28,14 @@
       ['f20k', 'Regional star', 'Reach 20,000 fans.', 50, function (s) { return s.fans >= 20000; }],
       ['nova', 'The one to beat', 'Beat Nova.', 80, function (s) { return !!s.beaten.nova; }],
       ['arena', 'Row twelve', 'Headline Gulf Arena.', 110, function (s) { return !!s.venues.arena; }],
-      ['icon', 'Icon', 'Reach 200,000 fans.', 100, function (s) { return s.fans >= 200000; }] ] },
+      ['icon', 'Icon', 'Reach 200,000 fans.', 80, function (s) { return s.fans >= 200000; }],
+      ['road1', 'Engine running', 'Win over a city on the road.', 40, function (s) { return Object.keys(s.tour).some(function (c) { return s.tour[c].won; }); }],
+      ['road5', 'Key that opens nothing', 'Win over all five cities.', 90, function (s) { return Object.keys(s.tour).filter(function (c) { return s.tour[c].won; }).length >= 5; }],
+      ['gold', 'Golden Cassette', 'Win the awards with one of your tapes.', 90, function (s) { return s.award.wins > 0; }],
+      ['end', 'One more open mic', 'Finish the story.', 150, function (s) { return !!s.finished; }],
+      ['punch', 'Regular', 'Fill the punch card with eight weekly open mics.', 50, function (s) { return s.legacy.stamps >= 8; }],
+      ['again', 'Again, on purpose', 'Finish New Game+.', 80, function (s) { return !!(s.finished && s.finished.plus > 0); }],
+      ['all', 'Nobody left to beat', 'Reach every legacy goal.', 110, function (s) { return Object.keys(s.legacy.done || {}).length >= 10; }] ] },
     'gulf-heat': { read: function () { var s = J('gulfheat.story.v1'); return s && Array.isArray(s.done) ? Object.assign({ unlocks: [] }, s) : null; }, list: [
       ['kwik', 'Welcome to San Reyes', 'Win Friday at the KWIK-REY.', 50, function (s) { return s.done.indexOf('kwik-rey-friday') >= 0; }],
       ['iron', 'The old way', 'Win against the Iron Horses.', 70, function (s) { return s.done.indexOf('iron-horses') >= 0; }],
