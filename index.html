@@ -74,6 +74,24 @@ input[type=text],input[type=password]{min-height:52px;border-radius:7px;border:2
 .set{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px;border-top:1px solid var(--line);font-weight:640;width:100%}.set span small{display:block;font-weight:450;color:var(--dim);font-size:15px}
 .sw{width:56px;height:30px;border-radius:15px;background:#26334a;position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s}[aria-checked=true] .sw{background:var(--blue);box-shadow:0 0 14px rgba(74,150,255,.6)}[aria-checked=true] .sw::after{transform:translateX(26px)}
 
+.open{display:flex;align-items:center;gap:15px;flex:1;min-height:50px;border-radius:6px}.open .txt{display:block}.row:has(.open:hover){background:linear-gradient(rgba(34,50,76,.96),rgba(14,22,36,.96))}.row .open .txt{flex:1}
+.b em,.say em{font-style:normal;min-width:23px;height:23px;border-radius:5px;padding:0 6px;background:var(--blue);color:#02060d;font-weight:750;font-size:14px;display:grid;place-items:center}.b.go em{background:#02060d;color:var(--ice)}.b.say{padding:0 14px}.b.say svg{width:20px;height:20px}
+.bar{display:block;height:7px;border-radius:4px;background:#1a2536;overflow:hidden}.bar u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2468d6,#7fb8ff)}
+.pts{display:flex;align-items:center;gap:8px;font-weight:680;font-size:19px;color:var(--ice)!important}.pts svg{width:21px;height:21px}.pts.big{font-size:30px;font-stretch:112%}.pts.big svg{width:30px;height:30px}
+.who.page{margin-bottom:4px}.who.page .face{width:112px;height:112px;font-size:52px;border-radius:10px;box-shadow:0 0 0 2px #dbe9ff,0 0 40px rgba(74,150,255,.5)}.who.page h2{font-size:clamp(30px,4vw,48px)}.who .live{color:var(--ice)}
+.medal{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;background:#0a111c;box-shadow:inset 0 0 0 2px #2a3850;color:#5d6d85}.medal svg{width:22px;height:22px}.medal.on{background:radial-gradient(circle at 50% 20%,#4a96ff,#103a86 75%);box-shadow:inset 0 0 0 2px #a9d0ff,0 0 16px rgba(74,150,255,.5);color:#fff}
+.row .p{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ice);flex:none}.row.no b{color:#c3cede}.row.no .p{color:var(--dim)}.gm{width:100%;margin:0}.gm:hover,.gm:focus-visible{outline:0;box-shadow:0 0 0 2px var(--blue)}.gm .txt{display:block}.gm .bar{margin:7px 0 5px}.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:8px}
+.gh{display:flex;align-items:center;gap:22px;margin-bottom:18px}.gh img{width:min(34%,240px);aspect-ratio:16/10;object-fit:cover;border-radius:8px;box-shadow:0 0 0 2px #dbe9ff,0 0 34px rgba(74,150,255,.45)}.gh>div{flex:1;max-width:520px}.gh h2{font-size:clamp(26px,3.4vw,42px)}.gh p{color:#c3cede;margin:6px 0 10px}
+.vs .bar+.bar{margin-top:5px}.vs .txt .bar:first-of-type{margin-top:7px}.vs .them u{background:#8fa3bf}.vs p{text-align:right;font-weight:680;font-variant-numeric:tabular-nums;color:var(--ice);line-height:1.35;flex:none}.vs p span{color:#a9b9cf}
+.aw{display:flex;align-items:center;gap:11px;min-height:44px;margin-top:2px;font-weight:640;font-size:16px;color:#dbe6f5}.aw svg{width:19px;height:19px;color:var(--ice);flex:none}.aw .bar{width:150px}.aw:hover .bar u,.aw:focus-visible .bar u{background:#fff}.pick .aw{text-shadow:0 1px 3px #010204}
+.chat{display:flex;flex-direction:column;flex:1;min-height:0;padding:14px 0 16px;max-width:760px}.chat .top{display:flex;align-items:center;gap:13px;padding-bottom:12px;border-bottom:1px solid var(--line)}.chat .top .b{padding:0 15px;width:auto}.chat .top .face{width:46px;height:46px}.chat .top b{display:block;font-weight:680;font-size:21px;line-height:1.2}.chat .top small{color:var(--dim);font-size:16px}.chat .top small.live{color:var(--ice)}
+.log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 2px;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin;scrollbar-color:#2c3c54 transparent}.log>:first-child{margin-top:auto}.day{align-self:center;color:var(--dim);font-size:15px;font-weight:600;padding:8px 0 2px}
+.m{align-self:flex-start;max-width:min(82%,520px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 12px;padding:9px 14px;border-radius:4px 12px 12px 12px;background:linear-gradient(#223048,#172133);font-size:18px;line-height:1.36}.m span{white-space:pre-wrap;overflow-wrap:anywhere}.m time{font-size:14px;color:#a3b4cb;margin-left:auto}.m.me{align-self:flex-end;border-radius:12px 12px 4px 12px;background:linear-gradient(#2a6fdc,#1c4fa8)}.m.me time{color:#cfe2ff}.m.inv{align-items:center;padding:8px 12px 8px 8px}.m.inv img{width:72px;height:46px;border-radius:5px;object-fit:cover}.m.inv span{font-weight:640;flex:1 1 110px}
+.quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}.quick button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 1.500px #2f4568;font-weight:620;color:#dbe6f5}.quick button:hover{background:#16233a}.chat form{max-width:none;margin:0}.chat form .b{padding:0 22px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:56vh;overflow-y:auto;padding:4px;margin:14px -4px 0}.picks button{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 12px 6px 6px;border-radius:7px;background:rgba(30,44,66,.8);font-weight:640;line-height:1.2}.picks img{width:70px;height:46px;border-radius:5px;object-fit:cover;flex:none}.picks button:hover,.picks button:focus-visible{outline:0;box-shadow:0 0 0 3px var(--blue)}#ask>div:has(.picks){width:min(620px,calc(100vw - 24px))}
+#pop.ask{pointer-events:auto;cursor:pointer;padding-right:8px}#pop.ask .b{border-radius:22px;min-height:46px}#pop.hi{bottom:auto;top:calc(var(--top) + var(--sat) + 70px)}
+#guide .chat{padding:0}#guide .chat .top .b,#guide .chat form .b{width:auto;flex:none}#guide .row .acts .b{width:auto}#guide .side:has(.chat){overflow:hidden}
+
 /* saves: a memory card */
 .cubes{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px 10px;margin:6px 0 18px}
 .cube{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 8px 12px;border-radius:9px;min-height:214px}.cube:hover,.cube:focus-visible{background:rgba(74,150,255,.13);outline:0;box-shadow:inset 0 0 0 2px var(--blue)}
@@ -115,7 +133,7 @@ dialog{border:0;padding:0;background:none;color:var(--text);max-width:none;max-h
 .head{padding:8px 0 12px}.head h2{font-size:36px}.row{flex-wrap:wrap}.row .txt{flex:1 1 55%}.row .acts{flex:1 1 100%}.row .acts .b{flex:1}.row .thumb{display:none}.row.one{flex-wrap:nowrap}.row.one .txt{flex:1}.row.one .acts{flex:none}.row.one .b{flex:none}.cubes{grid-template-columns:repeat(2,1fr)}
 #tabs{position:fixed;z-index:4;inset:auto 0 0;height:calc(var(--foot) + var(--sab));padding:0 6px var(--sab);display:flex;gap:4px;background:#010204;align-items:flex-end}
 #tabs button{flex:1;height:58px;border-radius:50% 50% 0 0/14px 14px 0 0;background:linear-gradient(#26334a,#080c14);box-shadow:inset 0 2px 0 rgba(150,190,255,.35);color:#c3cede;font-weight:640;font-size:16px;display:grid;place-items:center;position:relative;transition:height .2s}#tabs button[aria-selected=true]{height:68px;background:linear-gradient(#6cadff,#1f5cc2);box-shadow:0 0 24px rgba(74,150,255,.5);color:#010713}#tabs em{position:absolute;top:-4px;right:7%;font-style:normal;background:var(--blue);color:#02060d;font-weight:750;font-size:14px;min-width:23px;height:23px;border-radius:5px;display:grid;place-items:center;padding:0 6px}#tabs em:empty{display:none}
-#pop{bottom:calc(88px + var(--sab))}#guide .side{border-radius:0;width:100vw;padding-right:24px;box-shadow:inset 0 4px 0 var(--blue)}}
+#tabs button{font-size:15px}.row .open{flex:1 1 100%}.row.one .open{flex:1}.row .acts .say{flex:none}.who.page .face{width:84px;height:84px;font-size:40px}.gh{gap:14px}.gh img{width:36%}.chat{padding-bottom:10px}.pick .aw .bar{flex:1;width:auto}.pick .aw{width:100%}.row .p{font-size:18px}#pop:not(.hi){bottom:calc(88px + var(--sab))}.m.inv img{width:56px;height:40px}#guide .side{border-radius:0;width:100vw;padding-right:24px;box-shadow:inset 0 4px 0 var(--blue)}}
 @media(min-width:821px),(orientation:landscape){.gscroll{display:contents}}
 @media(max-height:560px) and (orientation:landscape){:root{--top:52px;--foot:0px}#foot{display:none}.brand svg{width:36px;height:36px}#p-games{--h:44vh}.brand span,#clock{display:none}.sorts{position:absolute;z-index:3;left:calc(var(--pl) + 92px);top:-48px;margin:0}.panel{padding-inline:calc(var(--pl) + 24px) calc(var(--pr) + 24px)}#shelf{padding-block:8px 26px;padding-left:24px}.pick{margin-top:-14px}.pick h2{font-size:28px}.pick p{font-size:16px;margin-top:2px}.pick .facts,.legal{display:none}.pick .acts{margin-top:9px}.b{min-height:44px}.head{padding:4px 0 8px}.head h2{font-size:28px}.blade{width:62px}#clock{font-size:17px}.with{position:absolute;right:calc(var(--pr) + 24px);bottom:20px}#blades{overflow:visible}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.cube .k{transform:rotateX(-22deg) rotateY(-28deg)}}
@@ -127,6 +145,7 @@ dialog{border:0;padding:0;background:none;color:var(--text);max-width:none;max-h
 <main id="blades">
   <section class="panel" id="p-games" aria-label="Games"><div class="gscroll"><div class="pick" id="now"></div><div class="sorts" role="group" aria-label="Show"></div><div id="shelf"></div><p class="legal">The fan games are free, unofficial, and not connected to the companies that own the originals.</p></div></section>
   <section class="panel" id="p-friends" aria-label="Friends"></section>
+  <section class="panel" id="p-awards" aria-label="Achievements"></section>
   <section class="panel" id="p-saves" aria-label="Saves"></section>
   <section class="panel" id="p-you" aria-label="You"></section>
 </main>
@@ -166,8 +185,8 @@ dialog{border:0;padding:0;background:none;color:var(--text);max-width:none;max-h
     <li data-art="blade" data-coop="Two-player co-op" data-trailer="AyeTINAD5a0" data-x="42%" data-c="#141222 #ff7276"><a class="pick" href="https://bladedaywalker.wesscoastt.workers.dev/">Blade: Daywalker</a><p>A fan game about hunting vampires, solo or in co-op.</p></li>
   </ol>
 </div>
-<script src="void.js?v=4c47acbf"></script>
-<script src="hub.js?v=4c47acbf"></script>
-<script src="dash.js?v=4c47acbf"></script>
+<script src="void.js?v=2a4e97d3"></script>
+<script src="hub.js?v=2a4e97d3"></script>
+<script src="awards.js?v=2a4e97d3"></script><script src="dash.js?v=2a4e97d3"></script>
 </body>
 </html>

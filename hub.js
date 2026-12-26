@@ -11,7 +11,7 @@
   var GAMES = {
     'gulf-heat': { keys: ['gulfheat.player', 'gulfheat.story'] }, 'salt-velvet': { keys: ['sv_', 'saltvelvet_'], not: ['sv_settings', 'sv_binds', 'sv_touch_hints'] },
     'lud': { keys: ['lud.save.'], room: /^lud-in-the-mist-([a-z0-9]{6})$/i, join: '?join=' }, 'agent-zero': { keys: ['az_', 'agzero_'], not: ['az_perf2', 'az_cammode'] },
-    'cypress-falls': { keys: ['cfp_'], not: ['cfp_settings'] }, 'drum-race': { keys: ['dar5_'] },
+    'cypress-falls': { keys: ['cfp_'], not: ['cfp_settings'] }, 'drum-race': { keys: ['dnr2_', 'dar5_'], not: ['dnr2_settings'] },
     'forgeworld': { keys: ['fw_', 'forgecraft_', 'forgeworld_'], not: ['fw_gfx', 'fw_gfxauto', 'fw_pad', 'fw_live', 'fw_ui', 'fw_seenVer', 'fw_autojump'], join: '?join=' },
     'soundcloud': { keys: ['soundcloudHustle'] }, 'high-water': { keys: ['smhw_save'], room: /^highwater-([a-z0-9]{6})$/i, join: '#join=' },
     'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'] }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
