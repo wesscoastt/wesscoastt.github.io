@@ -9,7 +9,7 @@
 
   /* Which saved things belong to which game. Picture and control settings stay on each device. */
   var GAMES = {
-    'gulf-heat': { keys: ['gulfheat.player', 'gulfheat.story'] }, 'salt-velvet': { keys: ['sv_', 'saltvelvet_'], not: ['sv_settings', 'sv_binds', 'sv_touch_hints'] },
+    'gulf-heat': { keys: ['gulfheat.player', 'gulfheat.story'], room: /^gulfheat\d+-([a-z0-9]{4,8})$/i, join: '?room=' }, 'salt-velvet': { keys: ['sv_', 'saltvelvet_'], not: ['sv_settings', 'sv_binds', 'sv_touch_hints'] },
     'lud': { keys: ['lud.save.'], room: /^lud-in-the-mist-([a-z0-9]{6})$/i, join: '?join=' }, 'agent-zero': { keys: ['az_', 'agzero_'], not: ['az_perf2', 'az_cammode'] },
     'cypress-falls': { keys: ['cfp_'], not: ['cfp_settings'] }, 'drum-race': { keys: ['dnr2_', 'dar5_'], not: ['dnr2_settings'] },
     'forgeworld': { keys: ['fw_', 'forgecraft_', 'forgeworld_'], not: ['fw_gfx', 'fw_gfxauto', 'fw_pad', 'fw_live', 'fw_ui', 'fw_seenVer', 'fw_autojump'], join: '?join=' },
