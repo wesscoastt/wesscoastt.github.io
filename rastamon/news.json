@@ -2,6 +2,11 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "The roads are open",
+      "text": "You can walk out of Soon Come in any direction now and keep going. There's a hedge with opinions, a whale, a lighthouse, a port with one ferry in it, and a kettle on top of the mountain. Nobody's got round to living out there yet, so take a sandwich."
+    },
+    {
+      "date": "2027-01-02",
       "title": "Boothe's list",
       "text": "There's a house in the village with your name on the rent book. The key's under a pot. Mr. Boothe has a list of eighteen things that went missing, and your creature can usually tell when you're standing near one."
     },
@@ -12,6 +17,22 @@
     }
   ],
   "patches": [
+    {
+      "version": "0.3",
+      "title": "The Rest of Tambrin",
+      "date": "2027-01-02",
+      "notes": [
+        "The island's about five times bigger. Seven new regions join on to the old one by road, and everything you knew is where you left it.",
+        "Mount Kettle can be climbed, all the way to the kettle.",
+        "Rivers with bridges, two new waterfalls, sea cliffs, a marsh, a jungle and a long empty beach.",
+        "A new map you can drag and zoom. It starts mostly blank and fills in as you walk.",
+        "Seven sheets of a 1911 survey to find, one in each region. Each one shows what lives and grows there.",
+        "Twenty wild plants to pick, fresh every day.",
+        "Each region has its own creatures and its own levels. The far north is hard.",
+        "Signposts with honest distances on them.",
+        "The people, jobs and bosses for the new regions are coming in the next updates, starting with the west."
+      ]
+    },
     {
       "version": "0.2",
       "title": "Lost Property",

@@ -88,3 +88,5 @@ html[data-device=touch] #walkk,html[data-device=touch] .ab .k,html[data-device=t
 #blink{position:absolute;inset:0;background:#160a22;animation:blk .8s ease-in forwards;pointer-events:none}@keyframes blk{0%,35%{opacity:1}100%{opacity:0}}
 #lap{position:absolute;left:50%;top:calc(4.2em + var(--st));translate:-50% 0;padding:.3em 1em .4em;text-align:center}#lap b{font:400 1.9em/1 Shrikhand,serif;color:var(--pink);display:block;min-width:4.2em;font-variant-numeric:tabular-nums}
 .loom{background:linear-gradient(90deg,#e8336d,#ffb02e,#5dbb46,#19c7c1);color:#fff;padding:.05em .5em .1em;font-weight:800;font-size:.85em;-webkit-text-stroke:3px var(--ink);paint-order:stroke;margin-left:.3em}
+
+.mapw canvas{cursor:grab}.mapw canvas:active{cursor:grabbing}.mapb{position:absolute;right:.5em;bottom:.5em;display:flex;gap:.35em;z-index:1}.mapb .btn{min-width:2.5em}
