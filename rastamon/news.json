@@ -2,6 +2,11 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "Somebody's feet are cold",
+      "text": "Miss Achong's up at the Kettle with a fire that won't light. She'd like some water from the cave behind the Long Drop, and she says you'll know which cave when you see what's in it. Mr. Boothe has run out of paper."
+    },
+    {
+      "date": "2027-01-02",
       "title": "There's a boat",
       "text": "Mavis at Port Regret has finished one at the twelfth go and she needs somebody to take it out. Ras Moses knows when the sandbar comes up. Pearl opens the Stilt Market at dark and she doesn't sell fish."
     },
@@ -27,6 +32,24 @@
     }
   ],
   "patches": [
+    {
+      "version": "0.6",
+      "title": "The North and the Cays",
+      "date": "2027-01-02",
+      "notes": [
+        "Three rock faces you can climb: the Long Drop, the Lid and the front of Duppy Rock. There are holes in them that blow. They hiss first, so stop underneath until they've finished.",
+        "Cold Foot Cave, behind the waterfall.",
+        "A reason to land on each of the four islands. One has a castaway on it who can hear the bingo from the port, one's a honeymoon resort, and one's where they keep the spares.",
+        "Three new people and two jobs. The second one's for a castaway, and it ends up on Mr. Boothe's counter.",
+        "Two bosses. One's in the Kettle and the other's under an X.",
+        "Four new creatures: Highena, Alpackage, Stashquatch and Pufferpass. That makes thirty.",
+        "Four more things in Lost Property, and two hats.",
+        "Every button in the game takes a mouse click or a tap again. Since the first version you'd needed the keyboard for most of them, which nobody had noticed because we'd been testing it with the keyboard. Sorry.",
+        "You can't walk straight up a cliff by taking very small steps any more.",
+        "People in the Roots stand on the floor. They'd been about two metres over it.",
+        "Bosses don't stand about waiting when the nearest person hasn't got a creature with them."
+      ]
+    },
     {
       "version": "0.5",
       "title": "The East",
