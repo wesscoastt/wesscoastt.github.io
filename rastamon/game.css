@@ -100,3 +100,7 @@ html[data-device=touch] #walkk,html[data-device=touch] .ab .k,html[data-device=t
 @media (max-width:1180px){html[data-banner] #job{top:calc(5.2em + var(--st))}}
 html[data-banner][data-device=touch] #job{display:none}
 @media (max-width:1180px){html:has(#abil>*) #cap{bottom:24%}}
+/* room for a thumb, whatever size the words come out */
+html[data-device=touch] .btn.sm{min-height:38px;min-width:42px;display:inline-grid;place-items:center}html[data-device=touch] .chips{gap:8px}html[data-device=touch] .sw{width:38px;height:38px}html[data-device=touch] .field input[type=range]{height:36px}html[data-device=touch] .field input[type=checkbox]{width:32px;height:32px}html[data-device=touch] #top button{min-width:42px;min-height:42px}
+/* a phone held upright: the job first, your creatures under it, notices down the other side, and the radio above the buttons */
+@media (max-aspect-ratio:1) and (max-width:760px){html[data-device=touch] #crew{top:max(calc(9em + var(--st)),calc(var(--jb,0px) + 12px))}html[data-device=touch] #toast{left:auto;right:.7em;translate:0 0;width:46vw;justify-items:end}html[data-device=touch] #place{top:33%}html[data-device=touch] #radio{bottom:calc(15.5em + var(--sb));width:88vw}html[data-device=touch] .tab{min-height:36px;padding-top:.85em}html[data-device=touch] .panel:has(.tabs){height:calc(100dvh - 86px)}}

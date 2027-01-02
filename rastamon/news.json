@@ -2,6 +2,11 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "It sounds different round here",
+      "text": "Somebody's been up at the Low Tide Lounge with the back off the speakers since Tuesday. Every tune on the island has been done again, and the frogs. Ras Ezra says he preferred the old frogs."
+    },
+    {
+      "date": "2027-01-02",
       "title": "Somebody's feet are cold",
       "text": "Miss Achong's up at the Kettle with a fire that won't light. She'd like some water from the cave behind the Long Drop, and she says you'll know which cave when you see what's in it. Mr. Boothe has run out of paper."
     },
@@ -32,6 +37,23 @@
     }
   ],
   "patches": [
+    {
+      "version": "0.7",
+      "title": "Louder, and with fewer holes in it",
+      "date": "2027-01-02",
+      "notes": [
+        "All the music, weather, animals and noises have been made again from nothing. There are fifteen tunes, and they change with where you are and what you're up to.",
+        "We played every job in the game from start to finish. Iguanados and Cockadoobies could go a whole day without turning up for the jobs that ask for one, so there's always one about now while you need it.",
+        "The job with the Long Table in it was pointing you at the wrong field.",
+        "You can talk to Fitzroy at the Ministry. His bell kept getting in first.",
+        "If a jam goes wrong you get told what to try next time.",
+        "When there's a wall behind you the camera looks over your shoulder, so you don't get a screen full of hair.",
+        "The map fits the cays on it, and place names have stopped getting cut off at the edge.",
+        "On a phone, the small buttons in the shops, the tailor's and the settings are big enough to press.",
+        "The village runs quicker, because it's stopped drawing everybody who's standing behind you.",
+        "Typing a friend's code wrong tells you it's wrong. It used to just sit there."
+      ]
+    },
     {
       "version": "0.6",
       "title": "The North and the Cays",
@@ -129,7 +151,7 @@
       "notes": [
         "18 creatures, 14 kinds of ganja, and a lift for every one of them.",
         "Real-time fights. You lead, you dodge, you get kicked into a hedge.",
-        "Creatures join you by jamming on a bucket, not by being shut in something.",
+        "To get a creature to join you, you jam with it on a bucket.",
         "Grow your own: seeds, water, humming, bugs, harvest, and an argument about who grew it.",
         "Co-op: open your island from the menu and up to three friends can come over with a code. Trade, duel, jam, pass it round, and face the Sound Clash together every twenty minutes.",
         "Keyboard and mouse, controller, phone and tablet."
