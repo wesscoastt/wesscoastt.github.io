@@ -1,0 +1,13 @@
+{ "notices": [
+    { "date": "2027-01-02", "title": "The ferry is running, allegedly", "text": "The first piece of the island is open: the village of Soon Come, the Long Grass, the Terraces, the Backabush and the Low Tide Lounge. More of it exists. Mr. Boothe has the paperwork." }
+  ],
+  "patches": [
+    { "version": "0.1", "date": "2027-01-02", "title": "Milestone one", "notes": [
+      "18 creatures, 14 kinds of ganja, and a lift for every one of them.",
+      "Real-time fights. You lead, you dodge, you get kicked into a hedge.",
+      "Creatures join you by jamming on a bucket, not by being shut in something.",
+      "Grow your own: seeds, water, humming, bugs, harvest, and an argument about who grew it.",
+      "Co-op: open your island from the menu and up to three friends can come over with a code. Trade, duel, jam, pass it round, and face the Sound Clash together every twenty minutes.",
+      "Keyboard and mouse, controller, phone and tablet."
+    ] }
+  ] }
