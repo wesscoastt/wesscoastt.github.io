@@ -2,11 +2,31 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "Boothe's list",
+      "text": "There's a house in the village with your name on the rent book. The key's under a pot. Mr. Boothe has a list of eighteen things that went missing, and your creature can usually tell when you're standing near one."
+    },
+    {
+      "date": "2027-01-02",
       "title": "The ferry is running, allegedly",
       "text": "The first piece of the island is open: the village of Soon Come, the Long Grass, the Terraces, the Backabush and the Low Tide Lounge. More of it exists. Mr. Boothe has the paperwork."
     }
   ],
   "patches": [
+    {
+      "version": "0.2",
+      "title": "Lost Property",
+      "date": "2027-01-02",
+      "notes": [
+        "Eighteen hidden things to find, three in each part of the island. Each place pays out when you've found all three.",
+        "Six new places to get into, including a house of your own. One has a keypad, one wants a knock, and one's under a bar.",
+        "A cave under the whole island, with ways in from all over that stay open once you find them.",
+        "Heirlooms: about one creature in eighty turns up in the wrong colour, and a couple of things improve the odds.",
+        "Three small jobs a day and a stamp card. Missing a day costs nothing.",
+        "Coach Finch's lap of the long grass, against the clock.",
+        "People sit on their chairs, the run has been redone, and the camera stays out of the walls indoors.",
+        "A lot of the talking has been rewritten."
+      ]
+    },
     {
       "version": "0.1.1",
       "title": "Cloud saves",
