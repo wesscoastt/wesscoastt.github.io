@@ -17,7 +17,7 @@
     'wanderer': { keys: ['wanderer-of-the-wasteland', 'wanderer-partner'], room: /^wanderer-wasteland-([a-z0-9]{6})$/i, join: '?join=' },
     'kynds': { keys: ['kynds-medieval:save'] }, 'frontier': { keys: ['kynds-frontier:save'] }, 'high-water': { keys: ['smhw_save'], room: /^highwater-([a-z0-9]{6})$/i, join: '#join=' },
     'treasure': { keys: ['hispaniola.save.', 'hispaniola.life'], room: /^hispaniola-1883-([a-z0-9]{6})$/i, join: '?join=' },
-    'mars': { keys: ['pom.save.', 'pom.head.', 'pom.life'] },
+    'mars': { keys: ['pom.save.', 'pom.head.', 'pom.life'] }, 'rastamon': { keys: ['rastamon.solo'] },
     'bean-ball': { keys: ['bba_profile'], join: '?room=' }, 'blade': { keys: ['blade_daywalker'], join: '#join=' }, 'sugarbrook': { keys: ['sugarbrook_'], join: '?visit=' }, 'free-realms': { keys: ['fr-'], not: ['fr-settings', 'fr-hud', 'fr-keys', 'fr-atlas', 'fr-inv-view'] }
   };
 
