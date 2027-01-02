@@ -79,3 +79,4 @@ html[data-device=touch] #walkk,html[data-device=touch] .ab .k,html[data-device=t
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#place,#big{animation-duration:2.5s!important}}
 
 .code{font-family:Shrikhand;font-size:3em;line-height:1.1;letter-spacing:.08em;color:var(--pink);user-select:text;-webkit-user-select:text;margin:.15em 0 .1em}
+@media (max-aspect-ratio:1) and (max-width:760px){#job{top:calc(4.4em + var(--st));max-width:78vw}html[data-device=touch] :is(#crew,#toast){top:calc(10.6em + var(--st))}#cap{bottom:30%}}
