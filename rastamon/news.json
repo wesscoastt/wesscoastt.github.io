@@ -2,6 +2,11 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "There's a boat",
+      "text": "Mavis at Port Regret has finished one at the twelfth go and she needs somebody to take it out. Ras Moses knows when the sandbar comes up. Pearl opens the Stilt Market at dark and she doesn't sell fish."
+    },
+    {
+      "date": "2027-01-02",
       "title": "People live out west now",
       "text": "Merle Pike has opened her fruit stall at the cross. Her cousin Cedric is sitting opposite, planning his own funeral. If you help the pair of them out there's a donkey in it, and he's called Councillor."
     },
@@ -22,6 +27,20 @@
     }
   ],
   "patches": [
+    {
+      "version": "0.5",
+      "title": "The East",
+      "date": "2027-01-02",
+      "notes": [
+        "Five people to meet in the Slow Bit, Regret Bay and on the Far Side, with three new jobs.",
+        "A boat called Second Thoughts. Stand by the sea and press V. Two friends can hop in with you, and every island can be landed on. They're empty until the next update.",
+        "The tide. Twice a day a sandbar comes up in the Slow Bit and you can walk out to the Tump for about five minutes. Ras Moses's board tells you when.",
+        "A market that opens after dark. Pearl has different seeds every night, and pays half as much again for one kind of bud.",
+        "Four new creatures: Crapaudcast, Flamingone, Toucannabis and Leatherbaked. The last one only comes out at night, on one beach.",
+        "Six more things in Lost Property, all of them out east.",
+        "The names of places don't print over the top of notices any more."
+      ]
+    },
     {
       "version": "0.4",
       "title": "The West",
