@@ -90,3 +90,13 @@ html[data-device=touch] #walkk,html[data-device=touch] .ab .k,html[data-device=t
 .loom{background:linear-gradient(90deg,#e8336d,#ffb02e,#5dbb46,#19c7c1);color:#fff;padding:.05em .5em .1em;font-weight:800;font-size:.85em;-webkit-text-stroke:3px var(--ink);paint-order:stroke;margin-left:.3em}
 
 .mapw canvas{cursor:grab}.mapw canvas:active{cursor:grabbing}.mapb{position:absolute;right:.5em;bottom:.5em;display:flex;gap:.35em;z-index:1}.mapb .btn{min-width:2.5em}
+
+/* ---------- fishing */
+#reel{position:absolute;left:50%;bottom:calc(1.6em + var(--sb));translate:-50% 0;padding:.5em 1.3em .7em;text-align:center;width:min(25em,82vw)}#reel b{font:400 1.9em/1.1 Shrikhand,serif;display:block;color:var(--ink)}#reel small{display:block;font-weight:700}#reel .rw{display:none;grid-template-columns:2.8em 1fr;gap:.6em;align-items:center;margin:.35em 0;font-weight:800;text-align:left}#reel.on .rw{display:grid}#reel .bar{height:1em}#reel .l i{background:#ffc42e}#reel .f i{background:#35b56a}#reel.hot b{color:var(--red)}#reel.hot .l i{background:#e8433a}#reel.now{--bg:var(--mango)}#reel.now b{font-size:2.6em}
+@media (max-width:760px){#reel{bottom:calc(14em + var(--sb))}}
+@media (max-height:520px){#reel{bottom:calc(1.2em + var(--sb));width:min(22em,44vw)}}
+
+/* ---------- a boss bar and the job card don't fit side by side on a small screen, and a subtitle doesn't fit between the crew and the moves */
+@media (max-width:1180px){html[data-banner] #job{top:calc(5.2em + var(--st))}}
+html[data-banner][data-device=touch] #job{display:none}
+@media (max-width:1180px){html:has(#abil>*) #cap{bottom:24%}}

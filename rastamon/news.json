@@ -2,6 +2,11 @@
   "notices": [
     {
       "date": "2027-01-02",
+      "title": "People live out west now",
+      "text": "Merle Pike has opened her fruit stall at the cross. Her cousin Cedric is sitting opposite, planning his own funeral. If you help the pair of them out there's a donkey in it, and he's called Councillor."
+    },
+    {
+      "date": "2027-01-02",
       "title": "The roads are open",
       "text": "You can walk out of Soon Come in any direction now and keep going. There's a hedge with opinions, a whale, a lighthouse, a port with one ferry in it, and a kettle on top of the mountain. Nobody's got round to living out there yet, so take a sandwich."
     },
@@ -17,6 +22,23 @@
     }
   ],
   "patches": [
+    {
+      "version": "0.4",
+      "title": "The West",
+      "date": "2027-01-02",
+      "notes": [
+        "Six people to meet in Pike Country, on the Rope Coast and in Wrong Turn Jungle, with five new jobs between them.",
+        "Four new creatures: Goosip, Cockadoobie, Pelicanna and Sloffice.",
+        "A boss in the Hedge. Orville cut three geese into the top of it. Count them.",
+        "A donkey. Press V to get on and off once he's yours.",
+        "A rope cage down the sea cliff, and a wire from the top of it back to Merle's Cross.",
+        "Fishing. Ras Ezra on the beach lends you a rod. Eleven things to catch, ten places to try, and he buys whatever you land.",
+        "Four big beds by the Hedge that grow twice as much from two seeds.",
+        "Seven more things in Lost Property, all of them out west.",
+        "The Ministry of Paths is open, in the sense that the door can be opened. Two people do it faster.",
+        "The job card and the subtitles no longer sit on top of other things during a fight on a small screen."
+      ]
+    },
     {
       "version": "0.3",
       "title": "The Rest of Tambrin",
